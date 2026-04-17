@@ -1,0 +1,132 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-info p-1">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      </button>
+      <ul class="navbar-nav ms-auto ">
+        <li class="nav-item">
+          <a class="nav-link mx-2" href="user/dashboard">Volver</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto d-none d-lg-inline-flex">
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="row">
+    <div class="offset-md-2 col-lg-5 col-md-7 offset-lg-4 offset-md-3">
+      <div class="panel border bg-white">
+        <div class="panel-heading">
+          <h3 class="pt-3 font-weight-bold">Registro de anuncio</h3>
+        </div>
+        <div class="panel-body p-3">
+          <form [formGroup]="signUpForm" (ngSubmit)="save()">
+
+            <div class="form-group pt-3">
+              <label for="petNome" class="control-label">Descripción</label>
+              <div class="input-field"
+                [class.error]="signUpForm.controls['petNome'].dirty && signUpForm.hasError('required','petNome')">
+                <input formControlName="petNome" type="text" class="form-control" placeholder="">
+              </div>
+            </div>
+            <small *ngIf="signUpForm.controls['petNome'].dirty && signUpForm.hasError('required','petNome')"
+              class="text-danger">Nome do pet</small>
+
+            <div class="form-group pt-1">
+              <label for="petNome" class="control-label">Contato (aparecerá para todos)</label>
+              <div class="input-field"
+                [class.error]="signUpForm.controls['petContato'].dirty && signUpForm.hasError('required','petContato')">
+                <input formControlName="petContato" type="text" class="form-control" placeholder="">
+              </div>
+            </div>
+            <small *ngIf="signUpForm.controls['petContato'].dirty && signUpForm.hasError('required','petContato')"
+              class="text-danger">Digite seu contato</small>
+
+            <div class="form-group pt-1">
+              <label for="petIdade" class="control-label">¿Vas a alquilar o vender?</label>
+              <div class="input-field"
+                [class.error]="signUpForm.controls['petIdade'].dirty && signUpForm.hasError('required','petIdade')">
+                <select class="form-control" id="petIdade" formControlName="petIdade">
+                  <option *ngFor="let idade of idades" [value]="idade.idade">{{ idade.idade }}</option>
+                </select>
+              </div>
+            </div>
+            <small *ngIf="signUpForm.controls['petIdade'].dirty && signUpForm.hasError('required','petIdade')"
+              class="text-danger">Digite a idade do pet</small>
+
+            <div class="col-md-8">
+              <label for="cep" class="control-label">Código postal</label>
+              <div class="input-field"
+                [class.error]="signUpForm.controls['cep'].dirty && signUpForm.hasError('required','cep')">
+                <input formControlName="cep" class="form-control" id="cep">
+              </div>
+              <small *ngIf="signUpForm.controls['cep'].dirty && signUpForm.hasError('required','cep')"
+                class="text-danger">Código postal</small>
+            </div>
+
+            <div class="col-md-6">
+              <label for="estado" class="control-label">Provincia</label>
+              <div class="input-field"
+                [class.error]="signUpForm.controls['cep'].dirty && signUpForm.hasError('required','cep')">
+                <select class="form-control" id="estado" formControlName="estado">
+                  <option *ngFor="let estado of estados" [value]="estado.sigla">{{ estado.nome }}</option>
+                </select>
+                <!--app-campo-control-erro [mostrarErro]="verificaValidTouched('endereco.estado')" msgErro="Estado é obrigatório.">
+                      </app-campo-control-erro -->
+              </div>
+            </div>
+            <small *ngIf="signUpForm.controls['estado'].dirty && signUpForm.hasError('required','estado')"
+              class="text-danger">Escolha o estado</small>
+
+            <div class="col-md-10">
+              <label for="cidade" class="control-label">Ciudad</label>
+              <div class="input-field"
+                [class.error]="signUpForm.controls['cep'].dirty && signUpForm.hasError('required','cep')">
+                <select class="form-control" id="cidade" formControlName="cidade">
+                  <option *ngFor="let cidade of cidades" [value]="cidade.nome">{{ cidade.nome }}</option>
+                </select>
+              </div>
+            </div>
+            <small *ngIf="signUpForm.controls['cidade'].dirty && signUpForm.hasError('required','estado')"
+              class="text-danger">Escolha o estado</small>
+
+            <div class="col-md-10">
+              <label for="bairro" class="control-label">Barrio</label>
+              <div class="input-field" 
+                [class.error]="signUpForm.controls['bairro'].dirty && signUpForm.hasError('required','bairro')"> <input
+                  formControlName="bairro" class="form-control" type="text" placeholder=""> </div>
+            </div>
+            <small *ngIf="signUpForm.controls['bairro'].dirty && signUpForm.hasError('required','bairro')"
+            class="text-danger">Digite o bairro</small>
+
+            <div class="col-md-10">
+              <label for="rua" class="control-label">Camino</label>
+              <div class="input-field"
+                [class.error]="signUpForm.controls['rua'].dirty && signUpForm.hasError('required','rua')"> <input
+                  formControlName="rua" class="form-control" type="text" placeholder=""> </div>
+            </div>
+            <small *ngIf="signUpForm.controls['rua'].dirty && signUpForm.hasError('required','rua')"
+            class="text-danger">Digite a rua</small>            
+
+            <div class="col-md-4">
+              <label for="numero" class="control-label">Número</label>
+              <div class="input-field"
+                [class.error]="signUpForm.controls['numero'].dirty && signUpForm.hasError('required','numero')"> <input
+                  formControlName="numero" class="form-control" type="text" placeholder=""> </div>
+            </div>
+            <small *ngIf="signUpForm.controls['numero'].dirty && signUpForm.hasError('required','numero')"
+            class="text-danger">Digite o número</small>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4 w-100">Anunciar doação responsável</button>
+          </form>
+
+          <a href="user/dashboard" class="btn btn-primary btn-block mt-4 w-100">Voltar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

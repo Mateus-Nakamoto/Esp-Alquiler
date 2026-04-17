@@ -1,0 +1,83 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-info p-3">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+         <img src="\assets\imagens\alquilarELogo.png" alt="Alquilar€" style="height:150px;">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class=" collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto ">
+            <li class="nav-item dropdown">
+              <a class="nav-link mx-2 dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Buscas Casas
+              </a>
+                <ul class="dropdown-menu dropdown-rows p-3" aria-labelledby="navbarDropdownMenuLink">
+                <li class="dropdown-header">Buscas para comprar</li>
+                <li><a class="dropdown-item" href="#">¿Qué casa te puedes permitir?</a></li>
+                <li><a class="dropdown-item" href="#">Valorar tu casa</a></li>
+                <li><a class="dropdown-item" href="#">Explorar barrios y precios</a></li>
+                <li><a class="dropdown-item" href="#">Valorar una casa</a></li>
+                <li class="dropdown-header">Buscas para alquilar</li>
+                <li><a class="dropdown-item" href="#">Seguro Garantía de Inquilino</a></li>
+                <li><a class="dropdown-item" href="#">Explorar barrios y precios</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link mx-2 dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Proprietarios
+              </a>
+                <ul class="dropdown-menu dropdown-rows2 p-3" aria-labelledby="navbarDropdownMenuLink">
+                <li class="dropdown-header">Vender</li>
+                <li><a class="dropdown-item" href="user/dashboard">Publicar tu anuncio gratis</a></li>
+                <li><a class="dropdown-item" href="#">Valorar tu casa</a></li>
+                <li><a class="dropdown-item" href="#">Guía para vender</a></li>
+                <li><a class="dropdown-item" href="#">Documentos necesarios para la venta</a></li>
+                <li><a class="dropdown-item" href="#">Buscar agencias para vender</a></li>
+                <li class="dropdown-header">Poner en alquiler</li>
+                <li><a class="dropdown-item" href="#">Publicar tu anuncio gratis</a></li>
+                <li><a class="dropdown-item" href="#">Seguro de impago de alquiler</a></li>
+                <li><a class="dropdown-item" href="#">Consultar si un inquilino es moroso</a></li>
+                <li><a class="dropdown-item" href="#">Crear contrato de alquiler</a></li>
+                <li><a class="dropdown-item" href="#">Explorar barrios y precios</a></li>
+                <li class="dropdown-header" >Para tu vivienda</li>
+                <li><a class="dropdown-item" href="#">Área del propietario</a></li>
+                <li><a class="dropdown-item" href="#">Subrogar hipoteca</a></li>
+                <li><a class="dropdown-item" href="#">Calcular el coste de una reforma</a></li>
+                <li><a class="dropdown-item" href="#">Seguro Anti Okupas</a></li>
+                <li><a class="dropdown-item" href="#">Solicitar certificado energético</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link mx-2 dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Hipotecas
+              </a>
+                <ul class="dropdown-menu dropdown-rows p-3" aria-labelledby="navbarDropdownMenuLink">
+                <li class="dropdown-header">Pedir hipoteca</li>
+                <li><a class="dropdown-item" href="#">Servicio hipotecario</a></li>
+                <li><a class="dropdown-item" href="#">Hipotecas para no residentes</a></li>
+                <li><a class="dropdown-item" href="#">Subrogar hipoteca</a></li>
+                <li><a class="dropdown-item" href="#">Servicio hipotecario</a></li>
+                <li class="dropdown-header">Simuladores y guías</li>
+                <li><a class="dropdown-item" href="#">¿Qué casa te puedes permitir?</a></li>
+                <li><a class="dropdown-item" href="#">Tu hipoteca paso a paso</a></li>
+                <li><a class="dropdown-item" href="#">Simulador de hipotecas</a></li>
+                <li><a class="dropdown-item" href="#">Comparar ofertas de bancos</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+                  <li class="nav-item dropdown">
+              <a class="nav-link mx-2 dropdown-toggle" *ngIf="role === 'user'" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">Hola, {{fullName}}</a>
+              <a class="nav-link mx-2" *ngIf="role !== 'user'" href="login"  role="button">Login</a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <li><a class="dropdown-item" href="user/dashboard">Mis anuncios</a></li>
+              <li><a class="dropdown-item" (click)="logout()" href="encontrarpet">Salir</a></li>
+              </ul>
+          </ul>
+          <ul class="navbar-nav ms-auto d-none d-lg-inline-flex">
+          </ul>
+        </div>
+      </div>
+    </nav>
+</header>

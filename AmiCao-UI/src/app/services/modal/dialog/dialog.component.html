@@ -1,0 +1,50 @@
+<div id="overlay" (click)="generalService.showDialog=false"></div>
+<div id="container">
+
+    <div *ngFor="let pet of pets">   
+        <div id="carouselExampleIndicators" class="carousel slide">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div id="img">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img [src]="this.urlPet"onError="this.onerror=null;this.src='https://news.lamattinadigital.com.br/wp-content/uploads/2021/07/as-vantagens-de-adotar-um-vira-lata-1024x627.png'" class="d-block w-100" alt="...">
+              </div>
+              <div class="carousel-item">
+                <img [src]="this.urlPet2"onError="this.onerror=null;this.src='https://news.lamattinadigital.com.br/wp-content/uploads/2021/07/as-vantagens-de-adotar-um-vira-lata-1024x627.png'" class="d-block w-100" alt="...">
+              </div>
+              <div class="carousel-item">
+                <img [src]="this.urlPet3"onError="this.onerror=null;this.src='https://news.lamattinadigital.com.br/wp-content/uploads/2021/07/as-vantagens-de-adotar-um-vira-lata-1024x627.png'" class="d-block w-100" alt="...">
+              </div>
+            </div>
+          </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+
+
+      <div id="card-body">
+        <p>
+      <span id="card-title" style="font-weight:bold">{{pet.petNome}}</span>
+        <span>{{pet.petIdade}}</span><br>
+        <span style="font-weight:bold">Cidade: </span><span>{{pet.cidade}}</span><br>
+        <span style="font-weight:bold">Estado: </span><span>{{pet.estado}}</span><br>
+        <span style="font-weight:bold">Contato: </span><span>{{pet.petContato}}</span><br>
+      </p>
+      </div>
+    <div id="actions" style="align-self: center;">
+        <button type="button" class="btn btn-outline-primary"(click)="generalService.showDialog=false">Voltar</button>
+    </div>
+    </div>
+</div>
+
+

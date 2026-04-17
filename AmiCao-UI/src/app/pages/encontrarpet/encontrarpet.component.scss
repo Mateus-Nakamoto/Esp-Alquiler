@@ -1,0 +1,22 @@
+.dropdown-rows {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, auto);
+  gap: 5px 20px;
+  min-width: 500px;
+}
+
+.dropdown-menu.dropdown-rows.show {
+  display: grid;
+}
+
+.dropdown-rows2 {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(6, auto);
+  grid-template-columns: repeat(3, 1fr); /* 🔥 3 colunas */
+  gap: 5px 20px;
+  min-width: 600px; /* ajuste conforme necessário */
+}
+
+.dropdown-menu.dropdown-rows2.show {
+  display: grid;
+}

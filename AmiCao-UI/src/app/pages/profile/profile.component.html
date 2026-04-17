@@ -1,0 +1,46 @@
+<div class="p-3">
+  <h2>My profile</h2><br>
+  <div class="alert alert-danger" role="alert" *ngIf="errorMessages.length">
+    <p *ngFor="let msg of errorMessages">{{msg}}</p>
+  </div>
+  <div class="d-flex flex-row justify-content-between">
+    <div class="card p-3 col-6 me-1">
+      <h3>Personal info</h3>
+      <div class="mb-3">
+        <label for="firstname" class="form-label">Firstname</label>
+        <input type="text" class="form-control" id="firstname" placeholder={{this.firstname}} disabled>
+      </div>
+      <div class="mb-3">
+        <label for="lastname" class="form-label">Lastname</label>
+        <input type="pointer-events: none" class="form-control" id="lastname" placeholder={{this.lastname}} disabled>
+      </div>
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="username" class="form-control" id="username" placeholder={{this.username}} disabled>
+      </div>
+    </div>
+    <div class="card p-3 col-6">
+      <h3>My Address</h3>
+      <div class="mb-3">
+        <label for="petNome" class="form-label">PetNome</label>
+        <input [(ngModel)]="pet.petNome" type="petNome" class="form-control" id="petNome" placeholder={{this.petNome}}>
+      </div>
+      <div class="mb-3">
+        <label for="house-number" class="form-label">House number</label>
+        <input [(ngModel)]="pet.petIdade" type="text" class="form-control" id="house-number" placeholder={{this.petIdade}}>
+      </div>
+      <div class="mb-3">
+        <label for="estado" class="form-label">Estado</label>
+        <input [(ngModel)]="pet.estado" type="username" class="form-control" id="estado" placeholder={{this.estado}}>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-end mt-3">
+    <button *ngIf="this.listaddress.length === 0 " (click)="save()" type="button" class="btn btn-primary">
+      <em class="fas fa-save"></em>&nbsp;Save
+    </button>
+    <button *ngIf="this.listaddress.length !== 0 " (click)="update(this.adId)" type="button" class="btn btn-primary">
+      <em class="fas fa-save"></em>&nbsp;Update my Address
+    </button>
+  </div>
+</div>

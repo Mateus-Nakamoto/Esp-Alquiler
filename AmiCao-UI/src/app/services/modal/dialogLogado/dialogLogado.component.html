@@ -1,0 +1,32 @@
+<div id="overlay" (click)="reloadPag()" (click)="generalService.showDialogLogado=false"></div>
+<div id="container">
+
+    <div *ngFor="let pet of pets">   
+      <div class=".parent" >
+        <img style="height: 11rem;" [src]="this.urlPet"onError="this.onerror=null;this.src='../assets/imagens/as-vantagens-de-adotar-um-vira-lata-1024x627.png'" alt="...">
+        <img style="height: 11rem;" [src]="this.urlPet2"onError="this.onerror=null;this.src='../assets/imagens/as-vantagens-de-adotar-um-vira-lata-1024x627.png'" alt="...">
+        <img style="height: 11rem;" [src]="this.urlPet3"onError="this.onerror=null;this.src='../assets/imagens/as-vantagens-de-adotar-um-vira-lata-1024x627.png'" alt="..."><br><br> 
+    </div> 
+    <div>
+        <h5 for="file">Adicionar ou mudar fotos do pet:</h5>
+
+        <input type="file" (change)="imageSelected($any($event.target).files[0])">
+
+        <input type="file" (change)="imageSelected2($any($event.target).files[0])">
+
+        <input type="file" (change)="imageSelected3($any($event.target).files[0])">
+     <div class="card-body">
+       <h2 id="card-title" style="font-weight:bold">{{pet.petNome}}</h2>
+       <p class="card-text">
+        <span>{{pet.petIdade}}</span><br>
+        <span style="font-weight:bold">Cidade: </span><span>{{pet.cidade}}</span><br>
+        <span style="font-weight:bold">Estado: </span><span>{{pet.estado}}</span><br>
+        <span style="font-weight:bold">Contato: </span><span>{{pet.petContato}}</span><br>
+    </div>
+    
+    <div id="actions">
+        <button type="button" (click)="reloadPag()"  class="btn btn-outline-primary"(click)="generalService.showDialogLogado=false">Voltar</button>
+    </div>
+    </div>
+</div>
+

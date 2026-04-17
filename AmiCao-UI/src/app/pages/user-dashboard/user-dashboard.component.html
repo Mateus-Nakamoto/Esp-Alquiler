@@ -1,0 +1,41 @@
+<div class="container-fluid">
+    <div class="row">
+        <main class="col-md-9 ms-sm-auto col-lg-11 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-4 pb-2 mb-3">
+                <h1 class="h4">Mis anuncios</h1>
+                <img class="doar" style="max-width: 250px;" routerLink="/user/doarpet"
+                    src="..\assets\imagens\publicarAnuncio.png" type="button" />
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <div class="nav-item text-nowrap">
+                    </div>
+                </div>
+            </div>
+
+            <br>
+            <div class="col-12">
+                <div class="row mt-3">
+                    <div class="col-lg-3 pt-1" *ngFor="let pet of pets">
+                        <div class="box-shadow">
+                            <div class="card">
+                                <img class="img-fluid" type="button" (click)="generalService.getPetId=(pet.id)" (click)="generalService.showDialogLogado=true" style="height: 200px;"  class="card-img-top"
+                                    (click)="generalService.showDialogLogado=true"
+                                    [src]="pet.petLinkUrl"
+                                    onError="this.onerror=null;this.src='../assets/imagens/1232311312.png'"
+                                    class="card-img-top" alt="...">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{pet.petNome}}</h5>
+                                    <p class="card-text"><span class="text">{{pet.petIdade}}</span><br>
+                                        <button type ="button" class="btn btn-outline-danger" (click)="generalService.getPetId=(pet.id)" (click)="generalService.confirmarDialog=true" (click)="generalService.blobPetId=('pet.' + pet.id)" style="cursor: pointer;">Cancelar Anuncio</button>
+                                    <div class="btn-toolbar mb-2 mb-md-0">
+                                    </div>
+                                    <div class="col-6 text-end">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

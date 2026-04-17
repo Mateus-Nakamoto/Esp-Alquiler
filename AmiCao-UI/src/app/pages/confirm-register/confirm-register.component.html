@@ -1,0 +1,18 @@
+<div class="panel-body p-3">
+  <form [formGroup]="signUpForm" (ngSubmit)="activate()">
+
+    <div class="form-group pt-3">
+      <label for="userId" class="control-label">Digite o ID</label>
+        <input formControlName="userId" type="text" class="form-control" placeholder="">
+      </div>
+    <small *ngIf="signUpForm.controls['userId'].dirty && signUpForm.hasError('required','userId')"
+      class="text-danger">Digite o ID</small>
+
+
+
+<div class="d-flex justify-content-between mb-3">
+  <button (click)="activate()" type="button" class="btn btn-primary">
+    <em class="fas fa-sign-in-alt">&nbsp;Activate account</em>
+  </button>
+  <div>
+
